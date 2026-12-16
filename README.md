@@ -4,8 +4,6 @@ A RESTful backend for an online education platform built with **Spring Boot**. I
 student and instructor accounts, course and category management, resumable video upload and
 streaming, and password recovery through email OTP — secured with stateless JWT authentication.
 
-> The application source code lives on the **`master`** branch.
-
 ---
 
 ## Features
@@ -118,7 +116,6 @@ All endpoints except `/api/auth/**` and the Swagger routes require a valid
 ```bash
 git clone https://github.com/Remonkaheel/educational-platform.git
 cd educational-platform
-git checkout master
 ```
 
 ### 2. Create the database
@@ -168,13 +165,21 @@ from environment variables:
 | `FTP_PASSWORD` | FTP password | *(empty)* |
 | `FTP_HOME_DIR` | FTP home directory | `src/main/resources/static/videos` |
 
+`.env.example` in the repository root lists every variable above with a safe default. Copy it to
+`.env` and load it into your shell before starting the app:
+
+```bash
+cp .env.example .env
+set -a; . ./.env; set +a
+```
+
 ---
 
 ## Security Notes
 
 The following hardening measures are already in place:
 
-- No credentials or keys are committed to the repository — they are read from environment variables.
+- Credentials and keys are read from environment variables, never stored in the source tree on this branch.
 - The JWT signing key is never written to the logs.
 - The embedded FTP server is **disabled by default** and refuses to start unless credentials are
   explicitly configured.
